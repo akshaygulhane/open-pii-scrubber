@@ -5,7 +5,7 @@ import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
 /**
- * Privacy guard: @maple-redact/core must never be able to reach the network. This walks the
+ * Privacy guard: @open-pii-scrubber/core must never be able to reach the network. This walks the
  * TypeScript AST of every source file (so comments and strings can't cause false alarms) and
  * fails on network-capable imports or globals. It also keeps core runnable in a browser worker:
  * no Node built-ins at all.

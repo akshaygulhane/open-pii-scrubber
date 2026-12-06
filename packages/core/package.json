@@ -1,5 +1,5 @@
 {
-  "name": "@maple-redact/core",
+  "name": "@open-pii-scrubber/core",
   "version": "0.0.0",
   "description": "Deterministic, offline PII detection engine with Canadian recognizers.",
   "license": "MIT",

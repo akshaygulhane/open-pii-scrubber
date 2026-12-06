@@ -4,7 +4,7 @@ Fully local, deterministic PII detection and redaction for Canadian documents. N
 
 The differentiator is Canadian identifiers (SIN, postal codes, and more) with auditable rule-based detection. Prefer a validated, high-confidence finding over a noisy one.
 
-> **Status:** Milestone 1 is implemented — the detection engine (`@maple-redact/core`) with SIN, postal code, email, and phone recognizers. CLI, redaction modes, PDF/DOCX, OCR, and the web UI are on the roadmap below.
+> **Status:** Milestone 1 is implemented — the detection engine (`@open-pii-scrubber/core`) with SIN, postal code, email, and phone recognizers. CLI, redaction modes, PDF/DOCX, OCR, and the web UI are on the roadmap below.
 
 ## Requirements
 
@@ -37,12 +37,12 @@ Useful scripts from the repo root:
 
 ## Use the core library
 
-`@maple-redact/core` is a pure TypeScript package: no Node built-ins, no network. It can run in Node today and is intended for the browser / Web Worker later.
+`@open-pii-scrubber/core` is a pure TypeScript package: no Node built-ins, no network. It can run in Node today and is intended for the browser / Web Worker later.
 
 In this monorepo (after `pnpm build`):
 
 ```ts
-import { detect } from '@maple-redact/core';
+import { detect } from '@open-pii-scrubber/core';
 
 const text = `
   Applicant: Test Person
@@ -68,7 +68,7 @@ All examples use **synthetic** data only. Never paste real PII into tests, issue
 ### Filter by type or confidence
 
 ```ts
-import { detect } from '@maple-redact/core';
+import { detect } from '@open-pii-scrubber/core';
 
 const findings = detect(text, {
   types: ['SIN', 'EMAIL'],
@@ -80,7 +80,7 @@ const findings = detect(text, {
 ### Inspect a single finding
 
 ```ts
-import type { Finding } from '@maple-redact/core';
+import type { Finding } from '@open-pii-scrubber/core';
 
 function describe(f: Finding): string {
   return [
@@ -107,7 +107,7 @@ function describe(f: Finding): string {
 Import individuals if you want a subset:
 
 ```ts
-import { detect, sinRecognizer, emailRecognizer } from '@maple-redact/core';
+import { detect, sinRecognizer, emailRecognizer } from '@open-pii-scrubber/core';
 
 const findings = detect(text, {
   recognizers: [sinRecognizer, emailRecognizer],
@@ -117,7 +117,7 @@ const findings = detect(text, {
 ### Custom recognizers
 
 ```ts
-import { detect, type Recognizer } from '@maple-redact/core';
+import { detect, type Recognizer } from '@open-pii-scrubber/core';
 
 const employeeId: Recognizer = {
   id: 'custom-emp',
@@ -149,7 +149,7 @@ node --input-type=module -e "
 ## Privacy guarantees
 
 - Detection is deterministic and offline.
-- `@maple-redact/core` must not import HTTP/network modules or use `fetch` / similar globals. A Vitest suite (`packages/core/test/no-network.test.ts`) fails the build if that changes.
+- `@open-pii-scrubber/core` must not import HTTP/network modules or use `fetch` / similar globals. A Vitest suite (`packages/core/test/no-network.test.ts`) fails the build if that changes.
 - The package build uses `types: []` so accidental Node/DOM API usage is a compile error.
 
 ## Limitations (read before relying on this)
@@ -162,7 +162,7 @@ node --input-type=module -e "
 ## Roadmap
 
 1. ~~Monorepo + recognizer interface + SIN / postal / email / phone~~
-2. Plain-text redaction (`redact` / `mask` / `token`) + `maple-redact` CLI for `.txt`
+2. Plain-text redaction (`redact` / `mask` / `token`) + `open-pii-scrubber` CLI for `.txt`
 3. PDF text-layer redaction with mupdf.js + post-redaction extraction check
 4. DOCX support
 5. OCR for scanned PDFs/images (tesseract.js, offline)
