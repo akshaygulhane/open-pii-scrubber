@@ -2,10 +2,6 @@
 
 Fully local, deterministic PII detection and redaction for Canadian documents. No AI, no LLMs, no outbound network calls. MIT licensed.
 
-The differentiator is Canadian identifiers (SIN, postal codes, and more) with auditable rule-based detection. Prefer a validated, high-confidence finding over a noisy one.
-
-> **Status:** Milestone 1 is implemented — the detection engine (`@open-pii-scrubber/core`) with SIN, postal code, email, and phone recognizers. CLI, redaction modes, PDF/DOCX, OCR, and the web UI are on the roadmap below.
-
 ## Requirements
 
 - Node.js 20+
@@ -18,7 +14,7 @@ corepack enable
 ## Setup
 
 ```bash
-git clone https://github.com/<you>/open-pii-scrubber.git
+git clone https://github.com/akshaygulhane/open-pii-scrubber.git
 cd open-pii-scrubber
 pnpm install
 pnpm build
@@ -95,7 +91,7 @@ function describe(f: Finding): string {
 
 `Finding.text` is raw PII. Do not write it to logs or audit trails.
 
-### Built-in recognizers (today)
+### Built-in recognizers
 
 | ID               | Type          | Notes                                                                 |
 | ---------------- | ------------- | --------------------------------------------------------------------- |
